@@ -7,6 +7,7 @@ on:
       - 'index.html'
       - 'assets/**'
       - 'vendor/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -34,12 +35,19 @@ jobs:
       - name: Prepare directly loadable birthday page
         run: |
           python3 - <<'PY'
-          import gzip, pathlib, shutil
+          import gzip, json, pathlib, re, shutil
           folder = pathlib.Path("assets/xiaochen")
-          parts = sorted(folder.glob("cake-only-*.bin"))
-          expected = [folder / f"cake-only-{i:02d}.bin" for i in range(54)]
-          if parts != expected:
-              raise RuntimeError("Birthday page chunks are missing or unexpected")
+          loader = (folder / "index.html").read_text(encoding="utf-8")
+          match = re.search(r"const files\s*=\s*(\[[^\]]+\])", loader)
+          if not match:
+              print("No split-page loader; preserving existing HTML")
+              raise SystemExit(0)
+          names = json.loads(match.group(1))
+          if not names or len(names) != len(set(names)) or any(not re.fullmatch(r"[A-Za-z0-9_-]+\.bin", n) for n in names):
+              raise RuntimeError("Unexpected birthday page chunk list")
+          parts = [folder / name for name in names]
+          if not all(part.is_file() for part in parts):
+              raise RuntimeError("Birthday page chunks are missing")
           packed = folder / "birthday-build.tmp.gz"
           page = folder / "birthday-build.tmp.html"
           try:
