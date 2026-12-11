@@ -31,6 +31,35 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare directly loadable birthday page
+        run: |
+          python3 - <<'PY'
+          import gzip, pathlib, shutil
+          folder = pathlib.Path("assets/xiaochen")
+          parts = sorted(folder.glob("cake-only-*.bin"))
+          expected = [folder / f"cake-only-{i:02d}.bin" for i in range(54)]
+          if parts != expected:
+              raise RuntimeError("Birthday page chunks are missing or unexpected")
+          packed = folder / "birthday-build.tmp.gz"
+          page = folder / "birthday-build.tmp.html"
+          try:
+              with packed.open("wb") as dst:
+                  for part in parts:
+                      with part.open("rb") as src:
+                          shutil.copyfileobj(src, dst)
+              with gzip.open(packed, "rb") as src, page.open("wb") as dst:
+                  shutil.copyfileobj(src, dst)
+              with page.open("rb") as src:
+                  head = src.read(4096).lower()
+              if b"<html" not in head and b"<!doctype html" not in head:
+                  raise RuntimeError("Decompressed birthday page is not HTML")
+              page.replace(folder / "index.html")
+              print("Direct birthday page:", (folder / "index.html").stat().st_size, "bytes")
+          finally:
+              packed.unlink(missing_ok=True)
+              page.unlink(missing_ok=True)
+          PY
+
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
