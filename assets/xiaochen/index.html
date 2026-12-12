@@ -41,8 +41,15 @@ THE SOFTWARE.
 
 祝你生日快乐！</div><div class="signature">—— 小敏</div><footer><button id="closeLetter">收起信纸</button><button id="replayAll">再看一次生日惊喜</button></footer></article></div>
 <script>
-const introHTML="./mobile-9cf989a1494937.html",cakeHTML="./mobile-8493997f079e6f.html",frame=document.getElementById('stage');let current='intro',wishTimer=null,opening=false;
-function setStage(name){if(name==="intro")window.switchBirthdayTrack?.(name);current=name;document.body.dataset.stage=name;if(name==='intro'||name==='cake'){frame.style.display='block';frame.removeAttribute('srcdoc');frame.src=name==='intro'?introHTML:cakeHTML;document.getElementById('letterScene').classList.remove('visible')}else{frame.style.display='none';frame.srcdoc='';document.getElementById('letterScene').classList.add('visible');document.getElementById('openLetter').focus()}}
+const introHTML="./mobile-1b5aa02ba9658c.html",cakeHTML="./mobile-6275f1362e38a7.html";let frame=document.getElementById('stage');let current='intro',wishTimer=null,opening=false;
+let prepared=null,ready=false,pending=false;
+window.prepareCake=()=>{if(prepared||current!=='intro')return;
+ song.src=cakeSrc;song.preload='auto';song.load();
+ prepared=document.createElement('iframe');prepared.title='生日蛋糕';prepared.allow='autoplay; fullscreen';prepared.inert=true;
+ prepared.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none';frame.after(prepared);prepared.src=cakeHTML};
+window.cakeReady=w=>{if(prepared&&w===prepared.contentWindow){ready=true;if(pending)setStage('cake')}};
+function setStage(name){if(name==='cake'){pending=true;prepareCake();if(!ready)return;
+ const old=frame;frame=prepared;prepared=null;ready=false;pending=false;old.remove();frame.id='stage';frame.style.cssText='';frame.inert=false;frame.contentWindow.__introHold=false;current='cake';document.body.dataset.stage='cake';window.switchBirthdayTrack('cake');return}if(name==="intro")window.switchBirthdayTrack?.(name);current=name;document.body.dataset.stage=name;if(name==='intro'||name==='cake'){frame.style.display='block';frame.removeAttribute('srcdoc');frame.src=name==='intro'?introHTML:cakeHTML;document.getElementById('letterScene').classList.remove('visible')}else{frame.style.display='none';frame.srcdoc='';document.getElementById('letterScene').classList.add('visible');document.getElementById('openLetter').focus()}}
 window.addEventListener('message',e=>{if(e.source!==frame.contentWindow)return;if(e.data?.type==='intro-complete'&&current==='intro')setStage('cake');if(e.data?.type==='candle-blown'&&current==='cake'&&!wishTimer)wishTimer=setTimeout(()=>{setStage('letter');wishTimer=null},2600)});
 function open(){if(opening){document.getElementById('letterOverlay').classList.add('visible');document.getElementById('closeLetter').focus();return}opening=true;document.getElementById('envelope').classList.add('opening');document.getElementById('openLetter').disabled=true;document.getElementById('letterHint').textContent='把这片星空里的话，慢慢读给你。';setTimeout(()=>{document.getElementById('letterOverlay').classList.add('visible');document.getElementById('closeLetter').focus();document.getElementById('openLetter').disabled=false;document.getElementById('openLetter').textContent='再读一次'},1800)}
 function restart(){clearTimeout(wishTimer);wishTimer=null;opening=false;document.getElementById('letterOverlay').classList.remove('visible');document.getElementById('envelope').classList.remove('opening');document.getElementById('openLetter').disabled=false;document.getElementById('openLetter').textContent='拆开这封信';setStage('intro')}
@@ -53,7 +60,7 @@ const cakeSrc="./mobile-0cef7eee17f399.m4a";let musicStage="intro";
 window.switchBirthdayTrack=(stage)=>{
  const next=stage==="intro"?"intro":"cake";
  if(next===musicStage)return;
- song.pause();musicStage=next;control.hidden=next==="intro";if(control.hidden){song.removeAttribute("src");song.load();return}song.src=cakeSrc;song.load();
+ song.pause();musicStage=next;control.hidden=next==="intro";if(control.hidden){song.removeAttribute("src");song.load();return}if(!song.getAttribute('src'))song.src=cakeSrc;
  if(!optedOut)song.play().catch(updateMusic);
 };
 window.startBirthdayMusic=()=>{if(musicStage==="cake"&&!optedOut)song.play().catch(()=>{})};

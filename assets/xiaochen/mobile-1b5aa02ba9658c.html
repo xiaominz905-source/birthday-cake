@@ -1,0 +1,979 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#030817"><title>送给小陈的一片星光 · 第一幕</title>
+<style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#fff;font-family:'Microsoft YaHei',sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%}.copy{position:fixed;top:10%;left:8%;right:8%;text-align:center;pointer-events:none}small{color:#d6b985;font:11px Georgia;letter-spacing:.35em}h1{font-size:clamp(25px,4vw,44px);font-weight:400;letter-spacing:.18em;margin:20px 0 14px}p{font-size:13px;color:#aebbd3;letter-spacing:.15em;line-height:1.9}footer{position:fixed;bottom:max(5%,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:14px}button{color:#fbe8be;background:rgba(20,29,52,.75);border:1px solid #877a62;border-radius:30px;padding:13px 26px;font:13px 'Microsoft YaHei';cursor:pointer;backdrop-filter:blur(12px)}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:2px solid #9edaff;outline-offset:4px}#status{position:fixed;bottom:14%;left:12px;right:12px;text-align:center;font-size:12px;color:#bdc8db;letter-spacing:.12em}#load{position:fixed;inset:0;display:grid;place-items:center;background:#030817;z-index:10} @media(max-width:600px){.copy{top:9%}h1{font-size:26px}p{font-size:12px}footer{bottom:5%}#status{bottom:15%}}.copy{top:6.8%;left:4%;right:4%}small{color:#bce4ff;font-family:Georgia,serif;font-size:clamp(10px,1.7vw,17px);letter-spacing:.45em}.copy:after{content:'✦';display:block;position:absolute;top:38px;left:28%;width:44%;color:#b7eaff;background:linear-gradient(90deg,transparent,#4079a3,transparent);height:1px;line-height:0;text-shadow:0 0 15px #27aaff}h1{font-family:'SimSun','Songti SC',serif;font-size:clamp(24px,6.5vw,54px);letter-spacing:.1em;margin:50px 0 18px;color:#d9f0ff;text-shadow:0 0 20px #0078dc80;font-weight:400}p{font-size:clamp(13px,3vw,22px);color:#b7dbf1;letter-spacing:.12em}button{font-size:14px}@media(min-width:800px){.copy{top:6%}h1{font-size:40px;margin-top:40px}p{font-size:18px}} @media(max-aspect-ratio:3/4){small{font-size:clamp(10px,2.3vw,22px)}h1{font-size:clamp(24px,6.5vw,64px);margin-top:clamp(35px,8vw,76px)}p{font-size:clamp(13px,3vw,28px)}.copy:after{top:clamp(30px,6.7vw,64px)}} @media(max-height:500px){.copy{top:3%;}small{font-size:10px;letter-spacing:.2em}.copy:after{top:20px}h1{font-size:22px;margin:22px 0 5px}p{font-size:12px;margin:5px 0}#status{bottom:16%;font-size:11px}footer{bottom:3%}} #status{display:none} </style>
+<canvas id="sky" aria-label="宇航员伸手触碰星星，星光绽放的动态画面"></canvas><div class="copy"><small>FOR XIAOCHEN · DECEMBER 12</small><h1 id="title">有一颗星，想送给你</h1><p id="subtitle">这份小小的惊喜，从一次轻轻的触碰开始。</p></div><div id="status" role="status">点击开启，让宇航员靠近那颗星。</div><footer><button id="start">开启这份星光惊喜 ✦</button><button id="replay" hidden>再看一次 ↺</button></footer><div id="load">正在准备这一片星空…</div>
+<!-- Tween.js license
+The MIT License
+
+Copyright (c) 2010-2012 Tween.js authors.
+
+Easing equations Copyright (c) 2001 Robert Penner http://robertpenner.com/easing/
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+<script type="module">
+/**
+ * The Ease class provides a collection of easing functions for use with tween.js.
+ */
+var Easing = Object.freeze({
+    Linear: Object.freeze({
+        None: function (amount) {
+            return amount;
+        },
+        In: function (amount) {
+            return amount;
+        },
+        Out: function (amount) {
+            return amount;
+        },
+        InOut: function (amount) {
+            return amount;
+        },
+    }),
+    Quadratic: Object.freeze({
+        In: function (amount) {
+            return amount * amount;
+        },
+        Out: function (amount) {
+            return amount * (2 - amount);
+        },
+        InOut: function (amount) {
+            if ((amount *= 2) < 1) {
+                return 0.5 * amount * amount;
+            }
+            return -0.5 * (--amount * (amount - 2) - 1);
+        },
+    }),
+    Cubic: Object.freeze({
+        In: function (amount) {
+            return amount * amount * amount;
+        },
+        Out: function (amount) {
+            return --amount * amount * amount + 1;
+        },
+        InOut: function (amount) {
+            if ((amount *= 2) < 1) {
+                return 0.5 * amount * amount * amount;
+            }
+            return 0.5 * ((amount -= 2) * amount * amount + 2);
+        },
+    }),
+    Quartic: Object.freeze({
+        In: function (amount) {
+            return amount * amount * amount * amount;
+        },
+        Out: function (amount) {
+            return 1 - --amount * amount * amount * amount;
+        },
+        InOut: function (amount) {
+            if ((amount *= 2) < 1) {
+                return 0.5 * amount * amount * amount * amount;
+            }
+            return -0.5 * ((amount -= 2) * amount * amount * amount - 2);
+        },
+    }),
+    Quintic: Object.freeze({
+        In: function (amount) {
+            return amount * amount * amount * amount * amount;
+        },
+        Out: function (amount) {
+            return --amount * amount * amount * amount * amount + 1;
+        },
+        InOut: function (amount) {
+            if ((amount *= 2) < 1) {
+                return 0.5 * amount * amount * amount * amount * amount;
+            }
+            return 0.5 * ((amount -= 2) * amount * amount * amount * amount + 2);
+        },
+    }),
+    Sinusoidal: Object.freeze({
+        In: function (amount) {
+            return 1 - Math.sin(((1.0 - amount) * Math.PI) / 2);
+        },
+        Out: function (amount) {
+            return Math.sin((amount * Math.PI) / 2);
+        },
+        InOut: function (amount) {
+            return 0.5 * (1 - Math.sin(Math.PI * (0.5 - amount)));
+        },
+    }),
+    Exponential: Object.freeze({
+        In: function (amount) {
+            return amount === 0 ? 0 : Math.pow(1024, amount - 1);
+        },
+        Out: function (amount) {
+            return amount === 1 ? 1 : 1 - Math.pow(2, -10 * amount);
+        },
+        InOut: function (amount) {
+            if (amount === 0) {
+                return 0;
+            }
+            if (amount === 1) {
+                return 1;
+            }
+            if ((amount *= 2) < 1) {
+                return 0.5 * Math.pow(1024, amount - 1);
+            }
+            return 0.5 * (-Math.pow(2, -10 * (amount - 1)) + 2);
+        },
+    }),
+    Circular: Object.freeze({
+        In: function (amount) {
+            return 1 - Math.sqrt(1 - amount * amount);
+        },
+        Out: function (amount) {
+            return Math.sqrt(1 - --amount * amount);
+        },
+        InOut: function (amount) {
+            if ((amount *= 2) < 1) {
+                return -0.5 * (Math.sqrt(1 - amount * amount) - 1);
+            }
+            return 0.5 * (Math.sqrt(1 - (amount -= 2) * amount) + 1);
+        },
+    }),
+    Elastic: Object.freeze({
+        In: function (amount) {
+            if (amount === 0) {
+                return 0;
+            }
+            if (amount === 1) {
+                return 1;
+            }
+            return -Math.pow(2, 10 * (amount - 1)) * Math.sin((amount - 1.1) * 5 * Math.PI);
+        },
+        Out: function (amount) {
+            if (amount === 0) {
+                return 0;
+            }
+            if (amount === 1) {
+                return 1;
+            }
+            return Math.pow(2, -10 * amount) * Math.sin((amount - 0.1) * 5 * Math.PI) + 1;
+        },
+        InOut: function (amount) {
+            if (amount === 0) {
+                return 0;
+            }
+            if (amount === 1) {
+                return 1;
+            }
+            amount *= 2;
+            if (amount < 1) {
+                return -0.5 * Math.pow(2, 10 * (amount - 1)) * Math.sin((amount - 1.1) * 5 * Math.PI);
+            }
+            return 0.5 * Math.pow(2, -10 * (amount - 1)) * Math.sin((amount - 1.1) * 5 * Math.PI) + 1;
+        },
+    }),
+    Back: Object.freeze({
+        In: function (amount) {
+            var s = 1.70158;
+            return amount === 1 ? 1 : amount * amount * ((s + 1) * amount - s);
+        },
+        Out: function (amount) {
+            var s = 1.70158;
+            return amount === 0 ? 0 : --amount * amount * ((s + 1) * amount + s) + 1;
+        },
+        InOut: function (amount) {
+            var s = 1.70158 * 1.525;
+            if ((amount *= 2) < 1) {
+                return 0.5 * (amount * amount * ((s + 1) * amount - s));
+            }
+            return 0.5 * ((amount -= 2) * amount * ((s + 1) * amount + s) + 2);
+        },
+    }),
+    Bounce: Object.freeze({
+        In: function (amount) {
+            return 1 - Easing.Bounce.Out(1 - amount);
+        },
+        Out: function (amount) {
+            if (amount < 1 / 2.75) {
+                return 7.5625 * amount * amount;
+            }
+            else if (amount < 2 / 2.75) {
+                return 7.5625 * (amount -= 1.5 / 2.75) * amount + 0.75;
+            }
+            else if (amount < 2.5 / 2.75) {
+                return 7.5625 * (amount -= 2.25 / 2.75) * amount + 0.9375;
+            }
+            else {
+                return 7.5625 * (amount -= 2.625 / 2.75) * amount + 0.984375;
+            }
+        },
+        InOut: function (amount) {
+            if (amount < 0.5) {
+                return Easing.Bounce.In(amount * 2) * 0.5;
+            }
+            return Easing.Bounce.Out(amount * 2 - 1) * 0.5 + 0.5;
+        },
+    }),
+    generatePow: function (power) {
+        if (power === void 0) { power = 4; }
+        power = power < Number.EPSILON ? Number.EPSILON : power;
+        power = power > 10000 ? 10000 : power;
+        return {
+            In: function (amount) {
+                return Math.pow(amount, power);
+            },
+            Out: function (amount) {
+                return 1 - Math.pow((1 - amount), power);
+            },
+            InOut: function (amount) {
+                if (amount < 0.5) {
+                    return Math.pow((amount * 2), power) / 2;
+                }
+                return (1 - Math.pow((2 - amount * 2), power)) / 2 + 0.5;
+            },
+        };
+    },
+});
+
+var now = function () { return performance.now(); };
+
+/**
+ * Controlling groups of tweens
+ *
+ * Using the TWEEN singleton to manage your tweens can cause issues in large apps with many components.
+ * In these cases, you may want to create your own smaller groups of tween
+ */
+var Group = /** @class */ (function () {
+    function Group() {
+        this._tweens = {};
+        this._tweensAddedDuringUpdate = {};
+    }
+    Group.prototype.getAll = function () {
+        var _this = this;
+        return Object.keys(this._tweens).map(function (tweenId) {
+            return _this._tweens[tweenId];
+        });
+    };
+    Group.prototype.removeAll = function () {
+        this._tweens = {};
+    };
+    Group.prototype.add = function (tween) {
+        this._tweens[tween.getId()] = tween;
+        this._tweensAddedDuringUpdate[tween.getId()] = tween;
+    };
+    Group.prototype.remove = function (tween) {
+        delete this._tweens[tween.getId()];
+        delete this._tweensAddedDuringUpdate[tween.getId()];
+    };
+    Group.prototype.update = function (time, preserve) {
+        if (time === void 0) { time = now(); }
+        if (preserve === void 0) { preserve = false; }
+        var tweenIds = Object.keys(this._tweens);
+        if (tweenIds.length === 0) {
+            return false;
+        }
+        // Tweens are updated in "batches". If you add a new tween during an
+        // update, then the new tween will be updated in the next batch.
+        // If you remove a tween during an update, it may or may not be updated.
+        // However, if the removed tween was added during the current batch,
+        // then it will not be updated.
+        while (tweenIds.length > 0) {
+            this._tweensAddedDuringUpdate = {};
+            for (var i = 0; i < tweenIds.length; i++) {
+                var tween = this._tweens[tweenIds[i]];
+                var autoStart = !preserve;
+                if (tween && tween.update(time, autoStart) === false && !preserve) {
+                    delete this._tweens[tweenIds[i]];
+                }
+            }
+            tweenIds = Object.keys(this._tweensAddedDuringUpdate);
+        }
+        return true;
+    };
+    return Group;
+}());
+
+/**
+ *
+ */
+var Interpolation = {
+    Linear: function (v, k) {
+        var m = v.length - 1;
+        var f = m * k;
+        var i = Math.floor(f);
+        var fn = Interpolation.Utils.Linear;
+        if (k < 0) {
+            return fn(v[0], v[1], f);
+        }
+        if (k > 1) {
+            return fn(v[m], v[m - 1], m - f);
+        }
+        return fn(v[i], v[i + 1 > m ? m : i + 1], f - i);
+    },
+    Bezier: function (v, k) {
+        var b = 0;
+        var n = v.length - 1;
+        var pw = Math.pow;
+        var bn = Interpolation.Utils.Bernstein;
+        for (var i = 0; i <= n; i++) {
+            b += pw(1 - k, n - i) * pw(k, i) * v[i] * bn(n, i);
+        }
+        return b;
+    },
+    CatmullRom: function (v, k) {
+        var m = v.length - 1;
+        var f = m * k;
+        var i = Math.floor(f);
+        var fn = Interpolation.Utils.CatmullRom;
+        if (v[0] === v[m]) {
+            if (k < 0) {
+                i = Math.floor((f = m * (1 + k)));
+            }
+            return fn(v[(i - 1 + m) % m], v[i], v[(i + 1) % m], v[(i + 2) % m], f - i);
+        }
+        else {
+            if (k < 0) {
+                return v[0] - (fn(v[0], v[0], v[1], v[1], -f) - v[0]);
+            }
+            if (k > 1) {
+                return v[m] - (fn(v[m], v[m], v[m - 1], v[m - 1], f - m) - v[m]);
+            }
+            return fn(v[i ? i - 1 : 0], v[i], v[m < i + 1 ? m : i + 1], v[m < i + 2 ? m : i + 2], f - i);
+        }
+    },
+    Utils: {
+        Linear: function (p0, p1, t) {
+            return (p1 - p0) * t + p0;
+        },
+        Bernstein: function (n, i) {
+            var fc = Interpolation.Utils.Factorial;
+            return fc(n) / fc(i) / fc(n - i);
+        },
+        Factorial: (function () {
+            var a = [1];
+            return function (n) {
+                var s = 1;
+                if (a[n]) {
+                    return a[n];
+                }
+                for (var i = n; i > 1; i--) {
+                    s *= i;
+                }
+                a[n] = s;
+                return s;
+            };
+        })(),
+        CatmullRom: function (p0, p1, p2, p3, t) {
+            var v0 = (p2 - p0) * 0.5;
+            var v1 = (p3 - p1) * 0.5;
+            var t2 = t * t;
+            var t3 = t * t2;
+            return (2 * p1 - 2 * p2 + v0 + v1) * t3 + (-3 * p1 + 3 * p2 - 2 * v0 - v1) * t2 + v0 * t + p1;
+        },
+    },
+};
+
+/**
+ * Utils
+ */
+var Sequence = /** @class */ (function () {
+    function Sequence() {
+    }
+    Sequence.nextId = function () {
+        return Sequence._nextId++;
+    };
+    Sequence._nextId = 0;
+    return Sequence;
+}());
+
+var mainGroup = new Group();
+
+/**
+ * Tween.js - Licensed under the MIT license
+ * https://github.com/tweenjs/tween.js
+ * ----------------------------------------------
+ *
+ * See https://github.com/tweenjs/tween.js/graphs/contributors for the full list of contributors.
+ * Thank you all, you're awesome!
+ */
+var Tween = /** @class */ (function () {
+    function Tween(_object, _group) {
+        if (_group === void 0) { _group = mainGroup; }
+        this._object = _object;
+        this._group = _group;
+        this._isPaused = false;
+        this._pauseStart = 0;
+        this._valuesStart = {};
+        this._valuesEnd = {};
+        this._valuesStartRepeat = {};
+        this._duration = 1000;
+        this._isDynamic = false;
+        this._initialRepeat = 0;
+        this._repeat = 0;
+        this._yoyo = false;
+        this._isPlaying = false;
+        this._reversed = false;
+        this._delayTime = 0;
+        this._startTime = 0;
+        this._easingFunction = Easing.Linear.None;
+        this._interpolationFunction = Interpolation.Linear;
+        // eslint-disable-next-line
+        this._chainedTweens = [];
+        this._onStartCallbackFired = false;
+        this._onEveryStartCallbackFired = false;
+        this._id = Sequence.nextId();
+        this._isChainStopped = false;
+        this._propertiesAreSetUp = false;
+        this._goToEnd = false;
+    }
+    Tween.prototype.getId = function () {
+        return this._id;
+    };
+    Tween.prototype.isPlaying = function () {
+        return this._isPlaying;
+    };
+    Tween.prototype.isPaused = function () {
+        return this._isPaused;
+    };
+    Tween.prototype.getDuration = function () {
+        return this._duration;
+    };
+    Tween.prototype.to = function (target, duration) {
+        if (duration === void 0) { duration = 1000; }
+        if (this._isPlaying)
+            throw new Error('Can not call Tween.to() while Tween is already started or paused. Stop the Tween first.');
+        this._valuesEnd = target;
+        this._propertiesAreSetUp = false;
+        this._duration = duration < 0 ? 0 : duration;
+        return this;
+    };
+    Tween.prototype.duration = function (duration) {
+        if (duration === void 0) { duration = 1000; }
+        this._duration = duration < 0 ? 0 : duration;
+        return this;
+    };
+    Tween.prototype.dynamic = function (dynamic) {
+        if (dynamic === void 0) { dynamic = false; }
+        this._isDynamic = dynamic;
+        return this;
+    };
+    Tween.prototype.start = function (time, overrideStartingValues) {
+        if (time === void 0) { time = now(); }
+        if (overrideStartingValues === void 0) { overrideStartingValues = false; }
+        if (this._isPlaying) {
+            return this;
+        }
+        // eslint-disable-next-line
+        this._group && this._group.add(this);
+        this._repeat = this._initialRepeat;
+        if (this._reversed) {
+            // If we were reversed (f.e. using the yoyo feature) then we need to
+            // flip the tween direction back to forward.
+            this._reversed = false;
+            for (var property in this._valuesStartRepeat) {
+                this._swapEndStartRepeatValues(property);
+                this._valuesStart[property] = this._valuesStartRepeat[property];
+            }
+        }
+        this._isPlaying = true;
+        this._isPaused = false;
+        this._onStartCallbackFired = false;
+        this._onEveryStartCallbackFired = false;
+        this._isChainStopped = false;
+        this._startTime = time;
+        this._startTime += this._delayTime;
+        if (!this._propertiesAreSetUp || overrideStartingValues) {
+            this._propertiesAreSetUp = true;
+            // If dynamic is not enabled, clone the end values instead of using the passed-in end values.
+            if (!this._isDynamic) {
+                var tmp = {};
+                for (var prop in this._valuesEnd)
+                    tmp[prop] = this._valuesEnd[prop];
+                this._valuesEnd = tmp;
+            }
+            this._setupProperties(this._object, this._valuesStart, this._valuesEnd, this._valuesStartRepeat, overrideStartingValues);
+        }
+        return this;
+    };
+    Tween.prototype.startFromCurrentValues = function (time) {
+        return this.start(time, true);
+    };
+    Tween.prototype._setupProperties = function (_object, _valuesStart, _valuesEnd, _valuesStartRepeat, overrideStartingValues) {
+        for (var property in _valuesEnd) {
+            var startValue = _object[property];
+            var startValueIsArray = Array.isArray(startValue);
+            var propType = startValueIsArray ? 'array' : typeof startValue;
+            var isInterpolationList = !startValueIsArray && Array.isArray(_valuesEnd[property]);
+            // If `to()` specifies a property that doesn't exist in the source object,
+            // we should not set that property in the object
+            if (propType === 'undefined' || propType === 'function') {
+                continue;
+            }
+            // Check if an Array was provided as property value
+            if (isInterpolationList) {
+                var endValues = _valuesEnd[property];
+                if (endValues.length === 0) {
+                    continue;
+                }
+                // Handle an array of relative values.
+                // Creates a local copy of the Array with the start value at the front
+                var temp = [startValue];
+                for (var i = 0, l = endValues.length; i < l; i += 1) {
+                    var value = this._handleRelativeValue(startValue, endValues[i]);
+                    if (isNaN(value)) {
+                        isInterpolationList = false;
+                        console.warn('Found invalid interpolation list. Skipping.');
+                        break;
+                    }
+                    temp.push(value);
+                }
+                if (isInterpolationList) {
+                    // if (_valuesStart[property] === undefined) { // handle end values only the first time. NOT NEEDED? setupProperties is now guarded by _propertiesAreSetUp.
+                    _valuesEnd[property] = temp;
+                    // }
+                }
+            }
+            // handle the deepness of the values
+            if ((propType === 'object' || startValueIsArray) && startValue && !isInterpolationList) {
+                _valuesStart[property] = startValueIsArray ? [] : {};
+                var nestedObject = startValue;
+                for (var prop in nestedObject) {
+                    _valuesStart[property][prop] = nestedObject[prop];
+                }
+                // TODO? repeat nested values? And yoyo? And array values?
+                _valuesStartRepeat[property] = startValueIsArray ? [] : {};
+                var endValues = _valuesEnd[property];
+                // If dynamic is not enabled, clone the end values instead of using the passed-in end values.
+                if (!this._isDynamic) {
+                    var tmp = {};
+                    for (var prop in endValues)
+                        tmp[prop] = endValues[prop];
+                    _valuesEnd[property] = endValues = tmp;
+                }
+                this._setupProperties(nestedObject, _valuesStart[property], endValues, _valuesStartRepeat[property], overrideStartingValues);
+            }
+            else {
+                // Save the starting value, but only once unless override is requested.
+                if (typeof _valuesStart[property] === 'undefined' || overrideStartingValues) {
+                    _valuesStart[property] = startValue;
+                }
+                if (!startValueIsArray) {
+                    // eslint-disable-next-line
+                    // @ts-ignore FIXME?
+                    _valuesStart[property] *= 1.0; // Ensures we're using numbers, not strings
+                }
+                if (isInterpolationList) {
+                    // eslint-disable-next-line
+                    // @ts-ignore FIXME?
+                    _valuesStartRepeat[property] = _valuesEnd[property].slice().reverse();
+                }
+                else {
+                    _valuesStartRepeat[property] = _valuesStart[property] || 0;
+                }
+            }
+        }
+    };
+    Tween.prototype.stop = function () {
+        if (!this._isChainStopped) {
+            this._isChainStopped = true;
+            this.stopChainedTweens();
+        }
+        if (!this._isPlaying) {
+            return this;
+        }
+        // eslint-disable-next-line
+        this._group && this._group.remove(this);
+        this._isPlaying = false;
+        this._isPaused = false;
+        if (this._onStopCallback) {
+            this._onStopCallback(this._object);
+        }
+        return this;
+    };
+    Tween.prototype.end = function () {
+        this._goToEnd = true;
+        this.update(Infinity);
+        return this;
+    };
+    Tween.prototype.pause = function (time) {
+        if (time === void 0) { time = now(); }
+        if (this._isPaused || !this._isPlaying) {
+            return this;
+        }
+        this._isPaused = true;
+        this._pauseStart = time;
+        // eslint-disable-next-line
+        this._group && this._group.remove(this);
+        return this;
+    };
+    Tween.prototype.resume = function (time) {
+        if (time === void 0) { time = now(); }
+        if (!this._isPaused || !this._isPlaying) {
+            return this;
+        }
+        this._isPaused = false;
+        this._startTime += time - this._pauseStart;
+        this._pauseStart = 0;
+        // eslint-disable-next-line
+        this._group && this._group.add(this);
+        return this;
+    };
+    Tween.prototype.stopChainedTweens = function () {
+        for (var i = 0, numChainedTweens = this._chainedTweens.length; i < numChainedTweens; i++) {
+            this._chainedTweens[i].stop();
+        }
+        return this;
+    };
+    Tween.prototype.group = function (group) {
+        if (group === void 0) { group = mainGroup; }
+        this._group = group;
+        return this;
+    };
+    Tween.prototype.delay = function (amount) {
+        if (amount === void 0) { amount = 0; }
+        this._delayTime = amount;
+        return this;
+    };
+    Tween.prototype.repeat = function (times) {
+        if (times === void 0) { times = 0; }
+        this._initialRepeat = times;
+        this._repeat = times;
+        return this;
+    };
+    Tween.prototype.repeatDelay = function (amount) {
+        this._repeatDelayTime = amount;
+        return this;
+    };
+    Tween.prototype.yoyo = function (yoyo) {
+        if (yoyo === void 0) { yoyo = false; }
+        this._yoyo = yoyo;
+        return this;
+    };
+    Tween.prototype.easing = function (easingFunction) {
+        if (easingFunction === void 0) { easingFunction = Easing.Linear.None; }
+        this._easingFunction = easingFunction;
+        return this;
+    };
+    Tween.prototype.interpolation = function (interpolationFunction) {
+        if (interpolationFunction === void 0) { interpolationFunction = Interpolation.Linear; }
+        this._interpolationFunction = interpolationFunction;
+        return this;
+    };
+    // eslint-disable-next-line
+    Tween.prototype.chain = function () {
+        var tweens = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            tweens[_i] = arguments[_i];
+        }
+        this._chainedTweens = tweens;
+        return this;
+    };
+    Tween.prototype.onStart = function (callback) {
+        this._onStartCallback = callback;
+        return this;
+    };
+    Tween.prototype.onEveryStart = function (callback) {
+        this._onEveryStartCallback = callback;
+        return this;
+    };
+    Tween.prototype.onUpdate = function (callback) {
+        this._onUpdateCallback = callback;
+        return this;
+    };
+    Tween.prototype.onRepeat = function (callback) {
+        this._onRepeatCallback = callback;
+        return this;
+    };
+    Tween.prototype.onComplete = function (callback) {
+        this._onCompleteCallback = callback;
+        return this;
+    };
+    Tween.prototype.onStop = function (callback) {
+        this._onStopCallback = callback;
+        return this;
+    };
+    /**
+     * @returns true if the tween is still playing after the update, false
+     * otherwise (calling update on a paused tween still returns true because
+     * it is still playing, just paused).
+     */
+    Tween.prototype.update = function (time, autoStart) {
+        var _this = this;
+        var _a;
+        if (time === void 0) { time = now(); }
+        if (autoStart === void 0) { autoStart = true; }
+        if (this._isPaused)
+            return true;
+        var property;
+        var endTime = this._startTime + this._duration;
+        if (!this._goToEnd && !this._isPlaying) {
+            if (time > endTime)
+                return false;
+            if (autoStart)
+                this.start(time, true);
+        }
+        this._goToEnd = false;
+        if (time < this._startTime) {
+            return true;
+        }
+        if (this._onStartCallbackFired === false) {
+            if (this._onStartCallback) {
+                this._onStartCallback(this._object);
+            }
+            this._onStartCallbackFired = true;
+        }
+        if (this._onEveryStartCallbackFired === false) {
+            if (this._onEveryStartCallback) {
+                this._onEveryStartCallback(this._object);
+            }
+            this._onEveryStartCallbackFired = true;
+        }
+        var elapsedTime = time - this._startTime;
+        var durationAndDelay = this._duration + ((_a = this._repeatDelayTime) !== null && _a !== void 0 ? _a : this._delayTime);
+        var totalTime = this._duration + this._repeat * durationAndDelay;
+        var calculateElapsedPortion = function () {
+            if (_this._duration === 0)
+                return 1;
+            if (elapsedTime > totalTime) {
+                return 1;
+            }
+            var timesRepeated = Math.trunc(elapsedTime / durationAndDelay);
+            var timeIntoCurrentRepeat = elapsedTime - timesRepeated * durationAndDelay;
+            // TODO use %?
+            // const timeIntoCurrentRepeat = elapsedTime % durationAndDelay
+            var portion = Math.min(timeIntoCurrentRepeat / _this._duration, 1);
+            if (portion === 0 && elapsedTime === _this._duration) {
+                return 1;
+            }
+            return portion;
+        };
+        var elapsed = calculateElapsedPortion();
+        var value = this._easingFunction(elapsed);
+        // properties transformations
+        this._updateProperties(this._object, this._valuesStart, this._valuesEnd, value);
+        if (this._onUpdateCallback) {
+            this._onUpdateCallback(this._object, elapsed);
+        }
+        if (this._duration === 0 || elapsedTime >= this._duration) {
+            if (this._repeat > 0) {
+                var completeCount = Math.min(Math.trunc((elapsedTime - this._duration) / durationAndDelay) + 1, this._repeat);
+                if (isFinite(this._repeat)) {
+                    this._repeat -= completeCount;
+                }
+                // Reassign starting values, restart by making startTime = now
+                for (property in this._valuesStartRepeat) {
+                    if (!this._yoyo && typeof this._valuesEnd[property] === 'string') {
+                        this._valuesStartRepeat[property] =
+                            // eslint-disable-next-line
+                            // @ts-ignore FIXME?
+                            this._valuesStartRepeat[property] + parseFloat(this._valuesEnd[property]);
+                    }
+                    if (this._yoyo) {
+                        this._swapEndStartRepeatValues(property);
+                    }
+                    this._valuesStart[property] = this._valuesStartRepeat[property];
+                }
+                if (this._yoyo) {
+                    this._reversed = !this._reversed;
+                }
+                this._startTime += durationAndDelay * completeCount;
+                if (this._onRepeatCallback) {
+                    this._onRepeatCallback(this._object);
+                }
+                this._onEveryStartCallbackFired = false;
+                return true;
+            }
+            else {
+                if (this._onCompleteCallback) {
+                    this._onCompleteCallback(this._object);
+                }
+                for (var i = 0, numChainedTweens = this._chainedTweens.length; i < numChainedTweens; i++) {
+                    // Make the chained tweens start exactly at the time they should,
+                    // even if the `update()` method was called way past the duration of the tween
+                    this._chainedTweens[i].start(this._startTime + this._duration, false);
+                }
+                this._isPlaying = false;
+                return false;
+            }
+        }
+        return true;
+    };
+    Tween.prototype._updateProperties = function (_object, _valuesStart, _valuesEnd, value) {
+        for (var property in _valuesEnd) {
+            // Don't update properties that do not exist in the source object
+            if (_valuesStart[property] === undefined) {
+                continue;
+            }
+            var start = _valuesStart[property] || 0;
+            var end = _valuesEnd[property];
+            var startIsArray = Array.isArray(_object[property]);
+            var endIsArray = Array.isArray(end);
+            var isInterpolationList = !startIsArray && endIsArray;
+            if (isInterpolationList) {
+                _object[property] = this._interpolationFunction(end, value);
+            }
+            else if (typeof end === 'object' && end) {
+                // eslint-disable-next-line
+                // @ts-ignore FIXME?
+                this._updateProperties(_object[property], start, end, value);
+            }
+            else {
+                // Parses relative end values with start as base (e.g.: +10, -3)
+                end = this._handleRelativeValue(start, end);
+                // Protect against non numeric properties.
+                if (typeof end === 'number') {
+                    // eslint-disable-next-line
+                    // @ts-ignore FIXME?
+                    _object[property] = start + (end - start) * value;
+                }
+            }
+        }
+    };
+    Tween.prototype._handleRelativeValue = function (start, end) {
+        if (typeof end !== 'string') {
+            return end;
+        }
+        if (end.charAt(0) === '+' || end.charAt(0) === '-') {
+            return start + parseFloat(end);
+        }
+        return parseFloat(end);
+    };
+    Tween.prototype._swapEndStartRepeatValues = function (property) {
+        var tmp = this._valuesStartRepeat[property];
+        var endValue = this._valuesEnd[property];
+        if (typeof endValue === 'string') {
+            this._valuesStartRepeat[property] = this._valuesStartRepeat[property] + parseFloat(endValue);
+        }
+        else {
+            this._valuesStartRepeat[property] = this._valuesEnd[property];
+        }
+        this._valuesEnd[property] = tmp;
+    };
+    return Tween;
+}());
+
+var VERSION = '23.1.3';
+
+/**
+ * Tween.js - Licensed under the MIT license
+ * https://github.com/tweenjs/tween.js
+ * ----------------------------------------------
+ *
+ * See https://github.com/tweenjs/tween.js/graphs/contributors for the full list of contributors.
+ * Thank you all, you're awesome!
+ */
+var nextId = Sequence.nextId;
+/**
+ * Controlling groups of tweens
+ *
+ * Using the TWEEN singleton to manage your tweens can cause issues in large apps with many components.
+ * In these cases, you may want to create your own smaller groups of tweens.
+ */
+var TWEEN = mainGroup;
+// This is the best way to export things in a way that's compatible with both ES
+// Modules and CommonJS, without build hacks, and so as not to break the
+// existing API.
+// https://github.com/rollup/rollup/issues/1961#issuecomment-423037881
+var getAll = TWEEN.getAll.bind(TWEEN);
+var removeAll = TWEEN.removeAll.bind(TWEEN);
+var add = TWEEN.add.bind(TWEEN);
+var remove = TWEEN.remove.bind(TWEEN);
+var update = TWEEN.update.bind(TWEEN);
+var exports = {
+    Easing: Easing,
+    Group: Group,
+    Interpolation: Interpolation,
+    now: now,
+    Sequence: Sequence,
+    nextId: nextId,
+    Tween: Tween,
+    VERSION: VERSION,
+    getAll: getAll,
+    removeAll: removeAll,
+    add: add,
+    remove: remove,
+    update: update,
+};
+
+
+
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d'),group=new Group();let W,H,dpr;
+const status=document.getElementById('status'),start=document.getElementById('start'),replay=document.getElementById('replay');
+let seed=75123;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const stars=Array.from({length:850},()=>({x:rand(),y:rand(),r:.25+rand()*1.3,p:rand()*6.28,s:.3+rand()*.7}));
+const mist=Array.from({length:90},()=>({x:rand(),y:rand(),r:.02+rand()*.09,h:rand()>.5?225:265}));
+let state={approach:0,reach:0,burst:0},phase='idle',burstTime=-1,clock=0,pose=0,bursts=[],bounds={};
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const jewelStars=new Image();jewelStars.src='./mobile-28d28548ca8af8.webp';const glassStars=new Image();glassStars.src='./mobile-10604a8ded18e5.webp';const astronaut=new Image();astronaut.src='./mobile-3f608536c31b80.webp';
+function star(x,y,r,alpha=1){ctx.save();ctx.translate(x,y);ctx.globalAlpha=alpha;ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q)}ctx.closePath();const blues=['#37caff','#128cff','#69eaff','#426bff','#b2f4ff','#008dff'];ctx.fillStyle=blues[Math.floor(r*17)%blues.length];ctx.shadowBlur=r*1.8;ctx.shadowColor=ctx.fillStyle;ctx.fill();ctx.restore()}
+function glow(x,y,r,a,color='80,170,255'){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${color},${a})`);g.addColorStop(.22,`rgba(${color},${a*.32})`);g.addColorStop(1,`rgba(${color},0)`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+function layout(){const mobile=W<700,headerBottom=document.querySelector('.copy').getBoundingClientRect().bottom;const endY=Math.max(mobile?H*.365:H*.26,headerBottom+22),available=Math.max(80,H*.82-endY),finalSize=Math.min(mobile?W*1.08:W*.48,H*(mobile?.5:.56),available/.95),size=finalSize*(.72+.28*state.approach);const endX=mobile?W*.035:W*.31;const float=phase==='idle'?Math.sin(clock*.7)*3:0;return {size,x:endX-(1-state.approach)*finalSize*.08,y:endY+(1-state.approach)*finalSize*.1+float,sx:endX+finalSize*.792,sy:endY+finalSize*.377}}
+function drawPose(i,x,y,s,alpha=1){ctx.globalAlpha=alpha;ctx.drawImage(astronaut,(i%3)*512,Math.floor(i/3)*512,512,512,x,y,s,s);ctx.globalAlpha=1}
+function reset(){document.querySelector('.copy').style.opacity='1';document.getElementById('title').style.opacity='1';document.getElementById('subtitle').style.opacity='1';group.removeAll();state={approach:0,reach:0,burst:0};phase='idle';burstTime=-1;bursts=[];start.hidden=false;start.disabled=false;replay.hidden=true;document.getElementById('title').textContent='有一颗星，想送给你';document.getElementById('subtitle').textContent='这份小小的惊喜，从一次轻轻的触碰开始。';status.textContent='点击开启，让宇航员靠近那颗星。'}
+function touch(){phase='spark';burstTime=clock;const l=layout();bursts=Array.from({length:420},()=>{const a=rand()*6.28,v=40+rand()*210;return {a,v,r:.5+rand()*2.1,life:1.8+rand()*2.4}});status.textContent='轻轻碰一下，把星光送给小陈。';document.getElementById('title').textContent='小陈，愿你的世界始终有光';document.getElementById('subtitle').textContent='这一颗星，因你而闪耀。';new Tween(state,group).to({burst:1},800).easing(Easing.Cubic.Out).onComplete(()=>{phase='complete';replay.hidden=true;status.textContent='星光正在铺满这片宇宙…';window.dispatchEvent(new CustomEvent('starlight:ready'))}).start();}
+start.onclick=()=>{if(phase!=='idle')return;start.hidden=true;phase='approach';status.textContent='穿过星海，向那颗星靠近…';new Tween(state,group).to({approach:1,reach:.35},1200).easing(Easing.Sinusoidal.InOut).onComplete(()=>{phase='reach';status.textContent='伸出手，轻轻触碰…';new Tween(state,group).to({reach:1},550).easing(Easing.Sinusoidal.InOut).onComplete(touch).start()}).start()};replay.onclick=reset;
+const countdownColors=['#5499da','#78b8eb','#427cb7','#a5cee9','#559acf','#78a8d2'];const digitCache=new Map();
+const palettes=['#20b9ff','#1374ff','#5be6ff','#318bff','#bdefff','#2872ee'];
+const sprites=[];
+for(let j=0;j<6;j++){
+ const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+ const halo=g.createRadialGradient(64,64,1,64,64,64);halo.addColorStop(0,palettes[j]+'c0');halo.addColorStop(.27,palettes[j]+'35');halo.addColorStop(1,palettes[j]+'00');g.fillStyle=halo;g.fillRect(0,0,128,128);
+ const vertices=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?12:29;vertices.push([64+Math.cos(a)*r,64+Math.sin(a)*r])}
+ for(let i=0;i<10;i++){g.beginPath();g.moveTo(64,64);g.lineTo(...vertices[i]);g.lineTo(...vertices[(i+1)%10]);g.closePath();g.fillStyle=i%2?palettes[j]:(j%2?'#91dcff':'#c8f6ff');g.globalAlpha=i%2?.95:.87;g.fill()}
+ g.globalAlpha=1;sprites.push(c);
+}
+function jewel(x,y,r,j=0,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(Math.sin(j*31)*.35);ctx.drawImage(jewelStars,(j%3)*512,Math.floor((j%6)/3)*512,512,512,-r*1.5,-r*1.5,r*3,r*3);ctx.restore()}
+function glint(x,y,r,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.globalCompositeOperation='screen';glow(x,y,r*2.8,.6,'35,155,255');ctx.fillStyle='#d8f8ff';for(let j=0;j<4;j++){ctx.save();ctx.translate(x,y);ctx.rotate(j*Math.PI/2);ctx.beginPath();ctx.moveTo(-r*.07,0);ctx.quadraticCurveTo(-r*.04,-r*.13,0,-r);ctx.quadraticCurveTo(r*.04,-r*.13,r*.07,0);ctx.closePath();ctx.fill();ctx.restore()}ctx.restore()}
+function digitTargets(n){const headerBottom=document.querySelector('.copy').getBoundingClientRect().bottom;const top=Math.max(headerBottom+Math.max(24,H*.035),H*.28),bottom=H*.82;const key=n+':'+W+':'+H+':'+Math.round(top);if(digitCache.has(key))return digitCache.get(key);const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.font='400 '+Math.min(W*.93,H*.62)+'px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),W*.5,H*.5);const data=x.getImageData(0,0,W,H).data,pts=[];let minX=W,maxX=0,minY=H,maxY=0;for(let y=0;y<H;y+=2)for(let a=0;a<W;a+=2)if(data[(y*W+a)*4+3]>110){minX=Math.min(minX,a);maxX=Math.max(maxX,a);minY=Math.min(minY,y);maxY=Math.max(maxY,y);if(rand()>.25)pts.push({x:a+rand(),y:y+rand(),r:rand(),phase:rand()*6.28})}const scale=Math.min(W*.64/Math.max(1,maxX-minX),Math.max(50,bottom-top)/Math.max(1,maxY-minY));for(const q of pts){q.x=W*.5+(q.x-(minX+maxX)/2)*scale;q.y=(top+bottom)/2+(q.y-(minY+maxY)/2)*scale}window.__digitBounds={top,bottom,headerBottom};digitCache.set(key,pts);return pts}
+function galaxy(t){
+ ctx.fillStyle='#010817';ctx.fillRect(0,0,W,H);ctx.save();ctx.globalCompositeOperation='screen';
+ glow(W*.55,H*.55,Math.max(W,H)*.52,.13,'0,38,100');
+ for(let i=0;i<4500;i++){const q=(Math.sin(i*91.73)*17913.7)%6.28,u=((Math.sin(i*27.197)*43758.54)%1+1)%1;const x=u*W,y=H*(.84-.72*u+Math.sin(u*11)*.045)+Math.sin(q)*H*(.018+.045*Math.sin(u*9)**2);ctx.globalAlpha=.025+.13*Math.pow(.5+.5*Math.sin(q+t*.08),4);ctx.fillStyle=i%3?'#006eff':'#28baff';ctx.fillRect(x,y,1,1)}
+ for(let i=0;i<120;i++){const x=((i*137.507)%997)/997*W,y=((i*83.17)%991)/991*H;const a=.3+.5*Math.sin(i+t*.4)**2;if(i%13===0)glint(x,y,2+i%5,a);else{ctx.globalAlpha=a;ctx.fillStyle='#4baeff';ctx.fillRect(x,y,.8,.8)}}ctx.restore();
+}
+function orbit(t,alpha){ctx.save();ctx.globalCompositeOperation='screen';const scale=Math.min(W,H),cx=W*.5,cy=H*.52;for(let j=0;j<2;j++)for(let k=0;k<650;k++){const a=k/650*Math.PI*2+t*.10+j*2;const rx=scale*(.34+j*.035),ry=scale*.13;let x=Math.cos(a)*rx,y=Math.sin(a)*ry;const xx=x*.91+y*.42,yy=-x*.42+y*.91;ctx.globalAlpha=alpha*(.015+.55*Math.pow(.5+.5*Math.sin(a),8))*(.25+.75*Math.sin(k*18.9)**2);ctx.fillStyle=k%3?'#0084ff':'#8eeaff';ctx.fillRect(cx+xx+Math.sin(k*27)*(2+8*Math.sin(a*2)**2),cy+yy+Math.cos(k*19)*(2+8*Math.sin(a*2)**2),1,1)}ctx.restore()}
+const field=document.createElement('iframe');field.title='流动星云';field.tabIndex=-1;field.setAttribute('aria-hidden','true');field.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0';canvas.before(field);canvas.style.position='relative';field.src="./mobile-deb01239b46cd9.html";
+function skyBackdrop(age){ctx.clearRect(0,0,W,H);field.style.opacity='1';}
+function render(now){clock=now/1000;group.update(now);ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#020612');bg.addColorStop(.55,'#071126');bg.addColorStop(1,'#030719');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ctx.globalCompositeOperation='screen';for(const m of mist){const x=(.18+m.x*.65+Math.sin(m.y*9)*.12)*W,y=m.y*H;glow(x,y,m.r*Math.max(W,H),.022,m.h===225?'38,87,181':'100,48,168')}ctx.globalCompositeOperation='source-over';
+for(const s of stars){const a=.3+.6*(.5+.5*Math.sin(clock*s.s+s.p));ctx.globalAlpha=a;ctx.fillStyle=s.r>1.2?'#e3dcff':'#a6c2e5';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.28);ctx.fill()}ctx.globalAlpha=1;
+const l=layout();if(burstTime===-1){pose=state.reach*5;const i=Math.min(5,Math.floor(pose)),blend=pose-i;ctx.save();const tilt=-.045*Math.sin(state.approach*Math.PI)+.018*Math.sin(state.reach*Math.PI);ctx.translate(l.x+l.size*.5,l.y+l.size*.5);ctx.rotate(tilt);ctx.translate(-l.size*.5,-l.size*.5);const fade=burstTime===-1?1:Math.max(0,1-Math.max(0,clock-burstTime-.75)/.55);drawPose(i,0,0,l.size,fade);if(i<5)drawPose(i+1,0,0,l.size,blend*fade);ctx.restore();
+}const age=burstTime===-1?-1:clock-burstTime,pulse=age<0?0:Math.exp(-age*.65)*(.65+.35*Math.cos(age*11));
+ctx.globalCompositeOperation='screen';glow(l.sx,l.sy,40+pulse*180,.32+pulse*.68);ctx.globalCompositeOperation='source-over';star(l.sx,l.sy,(W<700?13:18)*(1+pulse*.7));
+if(age>=0&&age<3.5){ctx.save();ctx.globalCompositeOperation='screen';glow(l.sx,l.sy,12+pulse*25,.95,'190,235,255');for(let j=0;j<12;j++){const a=j*Math.PI/6+age*.09,len=(j%3===0?130:65)*pulse;ctx.globalAlpha=Math.min(1,pulse*1.4);const g=ctx.createLinearGradient(l.sx,l.sy,l.sx+Math.cos(a)*len,l.sy+Math.sin(a)*len);g.addColorStop(0,'#e4faff');g.addColorStop(1,'#78cfff00');ctx.strokeStyle=g;ctx.lineWidth=j%3===0?2:1;ctx.beginPath();ctx.moveTo(l.sx,l.sy);ctx.lineTo(l.sx+Math.cos(a)*len,l.sy+Math.sin(a)*len);ctx.stroke()}ctx.restore()}
+if(age>=0){ctx.save();ctx.globalCompositeOperation='screen';for(let k=0;k<3;k++){const t=age-k*.24;if(t>0&&t<2.6){ctx.globalAlpha=Math.max(0,1-t/2.6)*.6;ctx.strokeStyle='#9edaff';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(l.sx,l.sy,12+t*100,8+t*66,-.4,0,6.28);ctx.stroke()}}ctx.restore();for(const p of bursts){const life=1-age/p.life;if(life<=0)continue;const x=l.sx+Math.cos(p.a)*p.v*age*.7,y=l.sy+Math.sin(p.a)*p.v*age*.7+age*age*5;star(x,y,p.r,life)}}
+
+// Full-screen blue starfield replaces the astronaut immediately on contact.
+if(age<0)field.style.opacity='0';if(age>=0&&age<4.5){
+ skyBackdrop(age);ctx.save();
+ // White-blue contact flash belongs to the first instant of this scene.
+ if(age<.55){glow(l.sx,l.sy,Math.max(W,H)*(.18+age),Math.max(0,1-age/.55),'150,220,255')}
+ ctx.restore();
+ document.querySelector('.copy').style.opacity='0';document.getElementById('title').style.opacity='0';document.getElementById('subtitle').style.opacity='0';status.textContent='';replay.hidden=true;
+}
+if(age>=4.5){
+ document.querySelector('.copy').style.opacity='1';document.getElementById('title').style.opacity='1';document.getElementById('subtitle').style.opacity='1';const elapsed=age-4.5,digitIndex=Math.floor(elapsed/4.5),digit=3-digitIndex;
+ skyBackdrop(age);
+ if(digit>0){
+  document.getElementById('title').textContent='让星星为小陈倒数';document.getElementById('subtitle').textContent='每一点星光，都是一个小小的祝愿';status.textContent='';replay.hidden=true;
+  const points=digitTargets(digit),stage=elapsed%4.5,form=Math.min(1,stage/1.5),ease=form*form*(3-2*form),scatter=Math.max(0,(stage-3.7)/.8);
+  ctx.save();ctx.globalCompositeOperation='screen';
+  for(let k=0;k<points.length;k++){const p=points[k],fromX=((k*137.507)%997)/997*W,fromY=((k*71.173)%991)/991*H;const f=Math.min(1,Math.max(0,(form-p.r*.15)/.85)),e=f*f*(3-2*f);const x=fromX*(1-e)+p.x*e+Math.sin(k*51.7)*scatter*W*.4,y=fromY*(1-e)+p.y*e+Math.cos(k*37.9)*scatter*H*.3;
+  const shimmer=.76+.055*Math.sin(clock*.70+p.phase)**2;
+  if(k%59===0)jewel(x,y,Math.max(5,Math.min(W,H)*.012)*(0.65+p.r),k,shimmer);else{ctx.globalAlpha=shimmer*(k%5===0?1:.82);ctx.fillStyle=countdownColors[k%6];const r=k%9===0?1.2:.57+p.r*.48;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+  if(k%1499===0&&form>.9)glint(x,y,Math.max(6,Math.min(W,H)*.018)*(.65+p.r*.45),shimmer*.65);
+  }if(form>.8){for(let k=0;k<points.length;k+=9){const p=points[k];ctx.globalAlpha=(.25+.4*p.r)*(1-scatter);ctx.fillStyle=k%3?'#0c9fff':'#8ae8ff';const spread=Math.min(W,H)*.014;ctx.fillRect(p.x+Math.sin(k*19)*spread,p.y+Math.cos(k*37)*spread,1,1)}}ctx.restore();orbit(clock,.38*ease*(1-scatter));
+  window.__countdownDigit=digit;
+ }else{document.getElementById('title').textContent='小陈，生日快乐';document.getElementById('subtitle').textContent='星光已为你点亮';status.textContent='前两幕预览结束 · 蛋糕待接入';replay.hidden=false;window.__countdownDigit=0;if(!window.__journeySent){window.__journeySent=true;parent.postMessage({type:'intro-complete'},'*')}for(let k=0;k<100;k++)star((k*137.5)%W,(k*71.3)%H,1+k%3,.65)}
+}
+bounds={x:l.x+l.size*.22,y:l.y+l.size*.025,right:l.x+l.size*.81,bottom:l.y+l.size*.95,starX:l.sx,starY:l.sy};requestAnimationFrame(render)}
+try{await Promise.all([astronaut.decode(),glassStars.decode(),jewelStars.decode()]);document.getElementById('load').remove();window.__introReady=true;window.__previewAt=(age)=>{state.approach=1;state.reach=1;burstTime=clock-age;phase='complete';start.hidden=true;};window.__introQA=()=>({phase,pose,approach:state.approach,burstTime,bounds,clock,age:burstTime===-1?-1:clock-burstTime,characterAlpha:burstTime===-1?1:0});requestAnimationFrame(render)}catch(e){document.getElementById('load').textContent='人物素材加载失败，请重新解压后打开网页。';console.error(e)}
+</script><script>document.addEventListener('click',()=>parent.prepareCake(),{capture:true,once:true})</script></html>
