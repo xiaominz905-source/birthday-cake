@@ -27,19 +27,31 @@ THE SOFTWARE.
 <style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020817;color:#edf4ff;font-family:'Microsoft YaHei',sans-serif}#stage{position:fixed;inset:0;width:100%;height:100%;border:0;background:#020817}#letterScene{position:fixed;inset:0;display:none;background:#07132b url(./mobile-4af3965edb1fa0.webp) center/cover no-repeat;perspective:1200px}#letterScene.visible{display:block;animation:arrive 1.2s ease both}@keyframes arrive{from{opacity:0}to{opacity:1}}.letter-heading{position:absolute;top:12%;left:2%;right:2%;text-align:center;color:#ffe9c6;text-shadow:0 2px 20px #102759;font:400 clamp(19px,4.2vw,34px) 'SimSun',serif;letter-spacing:.08em;white-space:nowrap}.envelope-wrap{position:absolute;left:50%;top:50%;width:min(88vw,690px);aspect-ratio:1.5;transform:translate(-50%,-35%);perspective:1100px;cursor:pointer;filter:drop-shadow(0 24px 40px #0009)}.envelope-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.front{z-index:4;clip-path:polygon(5.9% 9.5%,50% 49%,94.1% 9.5%,94.1% 90%,5.9% 90%)}.flap{z-index:6;clip-path:polygon(5.9% 9.5%,94.1% 9.5%,50% 49%);transform-origin:50% 9.5%;transition:transform 1.1s cubic-bezier(.25,.7,.25,1),filter 1s;backface-visibility:visible}.opening .flap{transform:rotateX(175deg);filter:brightness(.68);z-index:2}.paper{position:absolute;left:14%;right:14%;top:23%;height:63%;z-index:3;background:linear-gradient(135deg,#fff9ee,#e1e6f6 55%,#f6e8d2);border:1px solid #dac292;box-shadow:0 0 0 5px #f7ebd750,inset 0 0 30px #9b9ebf55;transition:transform 1s .6s;display:grid;place-items:center;color:#596385;font:clamp(16px,4vw,28px) 'SimSun',serif}.opening .paper{transform:translateY(-65%)}.envelope-caption{position:absolute;z-index:7;bottom:19%;width:100%;text-align:center;font:clamp(13px,3.5vw,26px) 'SimSun',serif;color:#ffe6bd;pointer-events:none;text-shadow:0 2px 5px #000}.hint{position:absolute;bottom:13%;left:0;right:0;text-align:center;font-size:14px;color:#e7d8c3;letter-spacing:.1em}button{cursor:pointer;font:14px 'Microsoft YaHei';color:#fae7c6;border:1px solid #ddc6a180;border-radius:30px;background:#122345dd;padding:12px 24px}#openLetter{position:absolute;bottom:6%;left:50%;transform:translateX(-50%)}#letterOverlay{position:fixed;inset:0;display:none;z-index:20;background:#071225ba;backdrop-filter:blur(12px);padding:clamp(14px,4vw,40px);overflow:auto}#letterOverlay.visible{display:flex;align-items:center;justify-content:center;animation:arrive .7s ease both}.sheet{position:relative;width:min(640px,100%);max-height:90dvh;overflow:auto;background:linear-gradient(145deg,#fffbf1,#e9edf8);color:#34425e;padding:clamp(26px,6vw,56px);border:1px solid #d7bd89;border-radius:3px;box-shadow:0 20px 90px #0008,inset 0 0 50px #d1c4a63a}.sheet h2{font:400 25px 'SimSun',serif;color:#5c6480;margin:0 0 24px}.sheet .body{white-space:pre-wrap;font-size:16px;line-height:2.05;letter-spacing:.03em}.signature{text-align:right;font:20px 'SimSun',serif;margin:22px 0}.sheet footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.sheet button{color:#4b5670;background:#fff9ee;border-color:#b6a17e}#restart{position:absolute;right:14px;bottom:14px;font-size:12px;padding:8px 12px;z-index:8}@media(max-width:600px){.letter-heading{top:18%;font-size:19px}.envelope-wrap{width:99vw;top:52%}.hint{bottom:19%}#openLetter{bottom:10%}.sheet{max-height:92dvh}.sheet .body{font-size:15px;line-height:1.9}}</style>
 <iframe id="stage" title="小陈的星光生日旅程" allow="autoplay; fullscreen"></iframe>
 <section id="letterScene" aria-label="星空信封"><h1 class="letter-heading">拆开一封来自小敏的信</h1><div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="打开来自小敏的信"><div class="paper">小陈，生日快乐<br>✦</div><img class="front" src="./mobile-33c79e4812c438.webp"><img class="flap" src="./mobile-33c79e4812c438.webp"><span class="envelope-caption">来自小敏的一封信</span></div><div class="hint" id="letterHint">一封信，藏着想对你说的话。</div><button id="openLetter">拆开这封信</button><button id="restart">重新看这份惊喜</button></section>
-<div id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterHeader"><article class="sheet"><h2 id="letterHeader">写给小陈</h2><div class="body">小陈：
+<div id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterHeader"><article class="sheet"><h2 id="letterHeader">写给小陈</h2><div class="body">生日快乐！🎂
 
-生日快乐！
+谢谢你一直以来带给我的思想启发。很多以前想不明白的事情，因为我们的交流，我开始学会从不同的角度去看待。
 
-谢谢你一直以来带给我的思想启发。很多以前想不明白的事情，因为我们的交流，我开始尝试从不同的角度去看待。
+你送给我的书，真的给予了我很多力量。我的英语基础很差，几乎是从零开始学。考前一个月，我连续三次做Section C，五道题都只对了一道。眼看考试越来越近，那时候的我真的很崩溃。
 
-我很珍惜这样的友谊，也很感谢那些让我的世界变得更开阔的对话。
+回到宿舍，我打开了你送的书，看到那句：“我致敬前人，不是为了崇拜，而是为了少走弯路。”
 
-这份生日惊喜，是我认真为你准备的一小片星空。
+我突然回想起这两个月学习英语的经历，好像一直都在走弯路。我始终沿用着旧的方法学习，可前人已经总结了那么多经验，为什么我不去学习和借鉴呢？
 
-愿新的一岁，你依然自由、快乐、有好奇心，走向自己真正热爱的生活。
+后来，我重新学习做题方法，正确率也慢慢稳定了下来。更重要的是，我的内心开始变得平静了。
 
-祝你生日快乐！</div><div class="signature">—— 小敏</div><footer><button id="closeLetter">收起信纸</button><button id="replayAll">再看一次生日惊喜</button></footer></article></div>
+从一开始特别害怕失败，到现在开始思考：如果失败了，后果是什么？我能不能承受？我又能从这次失败中学到什么？
+
+我也常常想起姜哥的母亲，在黑土地里不断寻找新的生计方式，即使生活再艰难，她也从未放弃。我也想成为一个真实地、认真地面对生活，且永不轻言放弃的人。
+
+很感谢这些思想能够通过你，走进我的生活，并一点点改变着我。
+
+今天是你的生日，祝你生日快乐！🎈🎊
+
+在我的成长道路上，你无疑是我的第一位领路人。
+
+这个网页，是我特意为你设计的一份生日礼物。
+
+愿你的未来如星辰般闪耀，愿你心有所向，行有所往，手可摘星辰！✨</div><div class="signature">—— 小敏</div><footer><button id="closeLetter">收起信纸</button><button id="replayAll">再看一次生日惊喜</button></footer></article></div>
 <script>
 const introHTML="./mobile-1b5aa02ba9658c.html",cakeHTML="./mobile-6275f1362e38a7.html";let frame=document.getElementById('stage');let current='intro',wishTimer=null,opening=false;
 let prepared=null,ready=false,pending=false;
@@ -51,7 +63,7 @@ window.cakeReady=w=>{if(prepared&&w===prepared.contentWindow){ready=true;if(pend
 function setStage(name){if(name==='cake'){pending=true;prepareCake();if(!ready)return;
  const old=frame;frame=prepared;prepared=null;ready=false;pending=false;old.remove();frame.id='stage';frame.style.cssText='';frame.inert=false;frame.contentWindow.__introHold=false;current='cake';document.body.dataset.stage='cake';window.switchBirthdayTrack('cake');return}if(name==="intro")window.switchBirthdayTrack?.(name);current=name;document.body.dataset.stage=name;if(name==='intro'||name==='cake'){frame.style.display='block';frame.removeAttribute('srcdoc');frame.src=name==='intro'?introHTML:cakeHTML;document.getElementById('letterScene').classList.remove('visible')}else{frame.style.display='none';frame.srcdoc='';document.getElementById('letterScene').classList.add('visible');document.getElementById('openLetter').focus()}}
 window.addEventListener('message',e=>{if(e.source!==frame.contentWindow)return;if(e.data?.type==='intro-complete'&&current==='intro')setStage('cake');if(e.data?.type==='candle-blown'&&current==='cake'&&!wishTimer)wishTimer=setTimeout(()=>{setStage('letter');wishTimer=null},2600)});
-function open(){if(opening){document.getElementById('letterOverlay').classList.add('visible');document.getElementById('closeLetter').focus();return}opening=true;document.getElementById('envelope').classList.add('opening');document.getElementById('openLetter').disabled=true;document.getElementById('letterHint').textContent='把这片星空里的话，慢慢读给你。';setTimeout(()=>{document.getElementById('letterOverlay').classList.add('visible');document.getElementById('closeLetter').focus();document.getElementById('openLetter').disabled=false;document.getElementById('openLetter').textContent='再读一次'},1800)}
+function open(){if(opening){document.getElementById('letterOverlay').classList.add('visible');document.getElementById('closeLetter').focus({preventScroll:true});document.querySelector('#letterOverlay .sheet').scrollTop=0;return}opening=true;document.getElementById('envelope').classList.add('opening');document.getElementById('openLetter').disabled=true;document.getElementById('letterHint').textContent='把这片星空里的话，慢慢读给你。';setTimeout(()=>{document.getElementById('letterOverlay').classList.add('visible');document.getElementById('closeLetter').focus({preventScroll:true});document.querySelector('#letterOverlay .sheet').scrollTop=0;document.getElementById('openLetter').disabled=false;document.getElementById('openLetter').textContent='再读一次'},1800)}
 function restart(){clearTimeout(wishTimer);wishTimer=null;opening=false;document.getElementById('letterOverlay').classList.remove('visible');document.getElementById('envelope').classList.remove('opening');document.getElementById('openLetter').disabled=false;document.getElementById('openLetter').textContent='拆开这封信';setStage('intro')}
 document.getElementById('openLetter').onclick=open;document.getElementById('envelope').onclick=open;document.getElementById('envelope').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};document.getElementById('closeLetter').onclick=()=>{document.getElementById('letterOverlay').classList.remove('visible');document.getElementById('openLetter').focus()};document.getElementById('restart').onclick=restart;document.getElementById('replayAll').onclick=restart;document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('closeLetter').click()});window.__journeyQA=()=>({current,opening});setStage('intro');
 </script><audio id="birthdayMusic" loop preload="auto"></audio><button hidden id="musicControl" aria-label="播放生日音乐" style="position:fixed;right:12px;top:12px;z-index:99999;border:1px solid #8092a7;border-radius:22px;background:#091326dc;color:#e0efff;padding:8px 12px">♫ 开启音乐</button><script>
